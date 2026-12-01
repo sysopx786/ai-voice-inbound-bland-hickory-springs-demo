@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Hickory Springs Farm Kennel — AI Receptionist Demo</title>
+
+  <!-- ============================================================
+       SETUP: paste your Bland widget ID below (Bland dashboard →
+       Web Widget → your widget). Then add this page's domain
+       (e.g. yourname.github.io) under the widget's Settings tab →
+       Allowed domains.
+       ============================================================ -->
+  <script>
+    window.blandSettings = {
+      widget_id: "PASTE-YOUR-WIDGET-ID-HERE",
+      auto_open: true,
+      request_data: {
+        source: "client_demo_page"
+      }
+    };
+
+    // Load the Bland widget only after a real ID is pasted in.
+    (function () {
+      var id = window.blandSettings.widget_id;
+      window.__blandConfigured = !!id && id.indexOf("PASTE-") !== 0;
+      if (window.__blandConfigured) {
+        var s = document.createElement("script");
+        s.src = "https://widget.bland.ai/loader.js";
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+    })();
+  </script>
+
+  <style>
+    :root {
+      --green-900: #1f3a2b;
+      --green-700: #2f5a40;
+      --green-100: #e8f0ea;
+      --cream: #faf7f0;
+      --ink: #1d1d1b;
+      --muted: #5c5c57;
+      --line: #e3ded2;
+      --amber: #b7791f;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: var(--green-900);
+      color: #fff;
+      padding: 56px 0 64px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,.12);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.15;
+      margin: 0 0 14px;
+    }
+    header p { margin: 0; max-width: 620px; color: rgba(255,255,255,.85); font-size: 18px; }
+
+    main { padding: 40px 0 80px; }
+
+    .notice {
+      display: none;
+      background: #fff7e6;
+      border: 1px solid #f0d49b;
+      color: #6b4a12;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 28px;
+      font-size: 15px;
+    }
+    .notice code { background: #fdebc4; padding: 1px 6px; border-radius: 6px; }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      margin: 0 0 14px;
+      color: var(--green-900);
+    }
+
+    .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+    .steps li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
+    .num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--green-100); color: var(--green-900);
+      display: grid; place-items: center; font-weight: 700;
+    }
+    .steps strong { display: block; }
+    .steps span { color: var(--muted); font-size: 15px; }
+
+    .prompts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .prompt {
+      background: var(--green-100);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 15px;
+    }
+    .prompt b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--green-700); margin-bottom: 4px; }
+
+    .fine { color: var(--muted); font-size: 14px; }
+    .fine ul { margin: 8px 0 0; padding-left: 20px; }
+
+    .pointer {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 18px; font-weight: 600; color: var(--green-700);
+    }
+    .pointer svg { flex: none; }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="eyebrow">Private demo</span>
+      <h1>Meet your AI receptionist</h1>
+      <p>A voice agent that answers calls for Hickory Springs Farm Kennel: boarding, daycare, grooming and training questions, any hour of the day.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+
+      <div class="notice" id="setup-notice">
+        <strong>Setup needed:</strong> the widget isn't connected yet. Paste your Bland widget ID into
+        <code>widget_id</code> near the top of this file, and add this site's domain under the widget's allowed domains.
+      </div>
+
+      <section class="card">
+        <h2>How to try it</h2>
+        <ol class="steps">
+          <li><div class="num">1</div><div><strong>Use Chrome or Safari, with headphones if you can</strong><span>Headphones stop the agent from hearing itself through your speakers.</span></div></li>
+          <li><div class="num">2</div><div><strong>Open the widget in the bottom-right corner</strong><span>Choose the voice option to talk, or chat if you'd rather type.</span></div></li>
+          <li><div class="num">3</div><div><strong>Allow microphone access</strong><span>Your browser will ask once. Nothing is needed beyond that, and there's no account to create.</span></div></li>
+          <li><div class="num">4</div><div><strong>Talk to it like a caller would</strong><span>Interrupt it, ask follow-ups, change your mind. That's the real test.</span></div></li>
+        </ol>
+        <div class="pointer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10"/><path d="M17 8v9H8"/></svg>
+          The agent lives in the bottom-right corner of this page.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Things to ask</h2>
+        <div class="prompts">
+          <div class="prompt"><b>Boarding</b>"How much is it to board my dog over Christmas?"</div>
+          <div class="prompt"><b>Two pets</b>"I have two dogs that can share a run. Is there a discount?"</div>
+          <div class="prompt"><b>Daycare</b>"What's the cheapest way to do daycare three days a week?"</div>
+          <div class="prompt"><b>Grooming</b>"How much for a nail trim? And a full groom?"</div>
+          <div class="prompt"><b>Training</b>"Tell me about the boarding school program."</div>
+          <div class="prompt"><b>Cats</b>"Do you board cats, and what does it cost?"</div>
+        </div>
+      </section>
+
+      <section class="card fine">
+        <h2>Good to know</h2>
+        <ul>
+          <li>This is a demo build. Prices come from the farm's published rate sheet and may not reflect current rates.</li>
+          <li>Demo conversations may be recorded and reviewed to improve the agent.</li>
+          <li>Please don't share payment details or other sensitive information during the demo.</li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">Demo prepared by Bariki International LLC · mujtaba@barikillc.com</div>
+  </footer>
+
+  <script>
+    if (!window.__blandConfigured) {
+      document.getElementById("setup-notice").style.display = "block";
+    }
+  </script>
+</body>
+</html>
