@@ -4,14 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Hickory Springs Farm Kennel — AI Receptionist Demo</title>
+  <title>AI Receptionist Demo | Hickory Springs Farm Kennel</title>
 
-  <!-- ============================================================
-       SETUP: paste your Bland widget ID below (Bland dashboard →
-       Web Widget → your widget). Then add this page's domain
-       (e.g. yourname.github.io) under the widget's Settings tab →
-       Allowed domains.
-       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+
+  <!-- Bland widget. Allowed domain in Bland: sysopx786.github.io -->
   <script>
     window.blandSettings = {
       widget_id: "3c895ae4-adf8-411b-a546-3dc2bddacf7e",
@@ -21,7 +20,6 @@
       }
     };
 
-    // Load the Bland widget only after a real ID is pasted in.
     (function () {
       var id = window.blandSettings.widget_id;
       window.__blandConfigured = !!id && id.indexOf("PASTE-") !== 0;
@@ -35,168 +33,287 @@
   </script>
 
   <style>
+    /* Palette taken from the farm site's theme stylesheet */
     :root {
-      --green-900: #1f3a2b;
-      --green-700: #2f5a40;
-      --green-100: #e8f0ea;
-      --cream: #faf7f0;
-      --ink: #1d1d1b;
-      --muted: #5c5c57;
-      --line: #e3ded2;
-      --amber: #b7791f;
-      --radius: 14px;
+      --gold: #b48b50;        /* links, h1, buttons */
+      --green: #668e3c;       /* primary nav bar */
+      --brown: #260b06;       /* nav dropdown */
+      --tan: #bfac7d;         /* footer widgets */
+      --sand: #d3cdaa;        /* home-bottom band */
+      --text: #333;
+      --muted: #666;
+      --line: #ddd;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--cream);
-      color: var(--ink);
-      line-height: 1.55;
+      font-family: Lato, sans-serif;
+      font-size: 16px;
+      line-height: 1.625;
+      color: var(--text);
+      background: #fff;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { color: var(--text); }
+    h1, h2, h3, h4 { font-family: Lato, sans-serif; color: var(--text); line-height: 1.2; margin: 0 0 16px; }
+    h1 { font-size: 36px; font-weight: 300; color: var(--gold); }
+    h2 { font-size: 30px; font-weight: 400; }
+    h3 { font-size: 24px; font-weight: 400; }
+    h4 { font-size: 20px; font-weight: 700; }
+    p { margin: 0 0 22px; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
-    header {
-      background: var(--green-900);
-      color: #fff;
-      padding: 56px 0 64px;
+    /* Demo strip: keeps it clear this is not the official site */
+    .demo-strip {
+      background: var(--brown);
+      color: #f1e9d8;
+      font-size: 13px;
+      text-align: center;
+      padding: 8px 16px;
+      letter-spacing: .02em;
     }
-    .eyebrow {
-      display: inline-block;
-      font-size: 12px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      background: rgba(255,255,255,.12);
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-    h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 600;
-      font-size: clamp(30px, 5vw, 44px);
-      line-height: 1.15;
-      margin: 0 0 14px;
-    }
-    header p { margin: 0; max-width: 620px; color: rgba(255,255,255,.85); font-size: 18px; }
+    .demo-strip strong { color: #fff; }
 
-    main { padding: 40px 0 80px; }
+    /* Header */
+    .site-header { background: #fff; }
+    .site-header .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; padding: 28px 24px; min-height: 140px;
+    }
+    .site-title { display: block; }
+    .site-title img { display: block; max-height: 110px; max-width: 100%; width: auto; }
+    .site-title .fallback {
+      display: none; font-size: 32px; font-weight: 900; color: var(--text); line-height: 1.1;
+    }
+    .site-title .fallback small { display: block; font-size: 14px; font-weight: 400; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; margin-top: 4px; }
+    .header-contact { text-align: right; font-size: 15px; }
+    .header-contact .phone { display: block; font-size: 24px; font-weight: 700; color: var(--text); }
+    .header-contact span { color: var(--muted); }
+
+    /* Primary nav */
+    .nav-primary { background: var(--green); }
+    .nav-primary ul {
+      list-style: none; margin: 0 auto; padding: 0 24px; max-width: 1200px;
+      display: flex; flex-wrap: wrap;
+    }
+    .nav-primary a {
+      display: block; color: #fff; padding: 18px 20px;
+      font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+    }
+    .nav-primary a:hover, .nav-primary a.current { background: var(--brown); color: #fff; }
+
+    /* Content */
+    .site-inner { padding: 36px 0 56px; }
+    .breadcrumb { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; }
+    .entry-subtitle { font-size: 22px; font-weight: 400; font-style: italic; color: var(--muted); margin-top: -6px; }
+
+    .hero-photo {
+      width: 100%; aspect-ratio: 16/7; object-fit: cover; display: block;
+      border: 1px solid var(--line); margin: 6px 0 26px;
+    }
 
     .notice {
       display: none;
-      background: #fff7e6;
-      border: 1px solid #f0d49b;
-      color: #6b4a12;
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 28px;
-      font-size: 15px;
-    }
-    .notice code { background: #fdebc4; padding: 1px 6px; border-radius: 6px; }
-
-    .card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 26px;
-      margin-bottom: 22px;
-    }
-    h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 24px;
-      margin: 0 0 14px;
-      color: var(--green-900);
+      background: #fff8e8; border: 1px solid #e6cf9f; color: #6b4a12;
+      padding: 14px 16px; margin-bottom: 24px; font-size: 15px;
     }
 
-    .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-    .steps li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
+    .steps { list-style: none; padding: 0; margin: 0 0 30px; }
+    .steps li {
+      display: grid; grid-template-columns: 40px 1fr; gap: 14px;
+      padding: 14px 0; border-bottom: 1px dotted var(--muted);
+    }
+    .steps li:last-child { border-bottom: 0; }
     .num {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: var(--green-100); color: var(--green-900);
-      display: grid; place-items: center; font-weight: 700;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--gold); color: #fff; font-weight: 900;
+      display: grid; place-items: center;
     }
     .steps strong { display: block; }
     .steps span { color: var(--muted); font-size: 15px; }
 
-    .prompts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    .prompt {
-      background: var(--green-100);
-      border-radius: 10px;
-      padding: 14px 16px;
-      font-size: 15px;
+    .prompts { list-style: none; padding: 0; margin: 0 0 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .prompts li { background: #f7f4ea; border-left: 4px solid var(--green); padding: 12px 16px; font-size: 15px; }
+    .prompts b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--green); }
+
+    blockquote {
+      margin: 0 0 30px; padding: 20px 24px; background: var(--sand);
+      font-style: italic; color: var(--text);
     }
-    .prompt b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--green-700); margin-bottom: 4px; }
 
-    .fine { color: var(--muted); font-size: 14px; }
-    .fine ul { margin: 8px 0 0; padding-left: 20px; }
-
-    .pointer {
-      display: flex; align-items: center; gap: 10px;
-      margin-top: 18px; font-weight: 600; color: var(--green-700);
+    .button {
+      display: inline-block; background: var(--gold); color: #fff;
+      padding: 14px 24px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: 15px;
+      border: 0; cursor: pointer;
     }
-    .pointer svg { flex: none; }
+    .button:hover { background: var(--text); color: #fff; }
 
-    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 13px; }
+    /* Sidebar */
+    .widget { background: #fff; border: 1px solid var(--line); padding: 24px; margin-bottom: 24px; }
+    .widget-title { font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 14px; }
+    .widget.cta { background: var(--green); border-color: var(--green); color: #fff; }
+    .widget.cta .widget-title { color: #fff; }
+    .widget.cta p { color: #eef3e6; font-size: 15px; }
+    .widget ul { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+    .widget ul li { padding: 8px 0; border-bottom: 1px dotted var(--line); }
+    .widget ul li:last-child { border-bottom: 0; }
+    .widget .small { font-size: 14px; color: var(--muted); margin: 0; }
+    .side-photo { width: 100%; display: block; margin-bottom: 24px; border: 1px solid var(--line); }
+
+    /* Footer */
+    .footer-widgets { background: var(--tan); color: #3d3424; padding: 40px 0; font-size: 15px; }
+    .footer-widgets .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .footer-widgets h4 { color: #fff; font-size: 18px; text-transform: uppercase; letter-spacing: .05em; }
+    .footer-widgets a { color: #3d3424; text-decoration: underline; }
+    .footer-widgets p { margin: 0 0 8px; }
+    .site-footer { background: #fff; text-align: center; font-size: 13px; color: var(--muted); padding: 22px 16px; text-transform: uppercase; letter-spacing: .04em; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 800px) {
+      .site-header .wrap { flex-direction: column; text-align: center; min-height: 0; }
+      .header-contact { text-align: center; }
+      .site-title img { max-height: 90px; margin: 0 auto; }
+      .nav-primary ul { justify-content: center; padding: 0; }
+      .nav-primary a { padding: 12px 12px; font-size: 13px; }
+      h1 { font-size: 30px; }
+      .prompts { grid-template-columns: 1fr; }
+      .footer-widgets .wrap { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <header>
+
+  <div class="demo-strip">
+    <strong>Private demo</strong> of an AI phone receptionist for Hickory Springs Farm Kennel. This page isn't the official farm website.
+  </div>
+
+  <header class="site-header">
     <div class="wrap">
-      <span class="eyebrow">Private demo</span>
-      <h1>Meet your AI receptionist</h1>
-      <p>A voice agent that answers calls for Hickory Springs Farm Kennel: boarding, daycare, grooming and training questions, any hour of the day.</p>
+      <a class="site-title" href="https://hickoryspringsfarm.com/" aria-label="Hickory Springs Farm Kennel">
+        <img src="https://hickoryspringsfarm.com/wp-content/uploads/2025/06/cropped-HSFK_Logo.2025_header.png"
+             alt="Hickory Springs Farm Kennel"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span class="fallback">Hickory Springs Farm<small>Kennel · Phoenixville, PA</small></span>
+      </a>
+      <div class="header-contact">
+        <a class="phone" href="tel:+16109339584">610-933-9584</a>
+        <span>1095 Pike Springs Rd, Phoenixville, PA</span>
+      </div>
     </div>
   </header>
 
-  <main>
+  <nav class="nav-primary" aria-label="Main">
+    <ul>
+      <li><a href="https://hickoryspringsfarm.com/">Home</a></li>
+      <li><a href="https://hickoryspringsfarm.com/about-us/">About Us</a></li>
+      <li><a href="https://hickoryspringsfarm.com/phoenixville-pet-boarding/">Boarding</a></li>
+      <li><a href="https://hickoryspringsfarm.com/doggy-daycare/">Daycare</a></li>
+      <li><a href="https://hickoryspringsfarm.com/phoenixville-dog-training/">Training</a></li>
+      <li><a href="https://hickoryspringsfarm.com/phoenixville-pet-grooming/">Grooming</a></li>
+      <li><a href="#" class="current">AI Receptionist</a></li>
+    </ul>
+  </nav>
+
+  <div class="site-inner">
     <div class="wrap">
+      <div class="breadcrumb">Home » AI Receptionist Demo</div>
 
-      <div class="notice" id="setup-notice">
-        <strong>Setup needed:</strong> the widget isn't connected yet. Paste your Bland widget ID into
-        <code>widget_id</code> near the top of this file, and add this site's domain under the widget's allowed domains.
+      <div class="layout">
+        <main>
+          <h1>Meet Your AI Receptionist</h1>
+          <h3 class="entry-subtitle">Answers your calls about boarding, daycare, grooming and training, any hour of the day</h3>
+
+          <div class="notice" id="setup-notice">
+            <strong>Setup needed:</strong> the voice widget isn't connected yet.
+          </div>
+
+          <img class="hero-photo"
+               src="https://hickoryspringsfarm.com/wp-content/uploads/2015/02/b-out.jpg"
+               alt="Dogs at Hickory Springs Farm Kennel"
+               onerror="this.remove()">
+
+          <p>This demo shows how an AI voice agent could pick up when your front desk is busy or closed. It answers common questions, quotes your published rates, and points callers to booking. Try it the way a pet owner would: ask, interrupt, and change your mind.</p>
+
+          <h2>How to Try It</h2>
+          <ol class="steps">
+            <li><div class="num">1</div><div><strong>Use Chrome or Safari, with headphones if you can</strong><span>Headphones stop the agent from hearing itself through your speakers.</span></div></li>
+            <li><div class="num">2</div><div><strong>Open the widget in the bottom-right corner</strong><span>Pick the voice option to talk, or chat if you'd rather type.</span></div></li>
+            <li><div class="num">3</div><div><strong>Allow microphone access</strong><span>Your browser asks once. There's no account to create.</span></div></li>
+            <li><div class="num">4</div><div><strong>Talk to it like a caller would</strong><span>Ask follow-ups and interrupt it. That's the real test.</span></div></li>
+          </ol>
+
+          <h2>Questions to Ask</h2>
+          <ul class="prompts">
+            <li><b>Boarding</b>"How much is it to board my dog over Christmas?"</li>
+            <li><b>Two pets</b>"I have two dogs that can share a run. Is there a discount?"</li>
+            <li><b>Daycare</b>"What's the cheapest way to do daycare three days a week?"</li>
+            <li><b>Grooming</b>"How much for a nail trim? And a full groom?"</li>
+            <li><b>Training</b>"Tell me about the boarding school program."</li>
+            <li><b>Cats</b>"Do you board cats, and what does it cost?"</li>
+          </ul>
+
+          <blockquote>Tip: Ask a question it shouldn't answer, like a medical question about your pet. A good receptionist knows when to hand off to a person.</blockquote>
+        </main>
+
+        <aside>
+          <div class="widget cta">
+            <h4 class="widget-title">Talk to the Agent</h4>
+            <p>The agent lives in the widget at the bottom-right corner of this page. Click it, choose voice, and say hello.</p>
+          </div>
+
+          <img class="side-photo"
+               src="https://hickoryspringsfarm.com/wp-content/uploads/2015/02/scout-with-bowl2-224x300-224x300.jpg"
+               alt="Dog with food bowl"
+               onerror="this.remove()">
+
+          <div class="widget">
+            <h4 class="widget-title">What It Can Handle</h4>
+            <ul>
+              <li>Boarding rates, peak vs off-peak</li>
+              <li>Daycare passes and savings</li>
+              <li>Grooming and nail trims</li>
+              <li>Academy training programs</li>
+              <li>Add-ons, treats and activities</li>
+            </ul>
+          </div>
+
+          <div class="widget">
+            <h4 class="widget-title">Good to Know</h4>
+            <p class="small">This is a demo build. Prices come from the farm's published rate sheet and may not match current rates. Demo calls may be recorded and reviewed to improve the agent. Please don't share payment details.</p>
+          </div>
+        </aside>
       </div>
-
-      <section class="card">
-        <h2>How to try it</h2>
-        <ol class="steps">
-          <li><div class="num">1</div><div><strong>Use Chrome or Safari, with headphones if you can</strong><span>Headphones stop the agent from hearing itself through your speakers.</span></div></li>
-          <li><div class="num">2</div><div><strong>Open the widget in the bottom-right corner</strong><span>Choose the voice option to talk, or chat if you'd rather type.</span></div></li>
-          <li><div class="num">3</div><div><strong>Allow microphone access</strong><span>Your browser will ask once. Nothing is needed beyond that, and there's no account to create.</span></div></li>
-          <li><div class="num">4</div><div><strong>Talk to it like a caller would</strong><span>Interrupt it, ask follow-ups, change your mind. That's the real test.</span></div></li>
-        </ol>
-        <div class="pointer">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10"/><path d="M17 8v9H8"/></svg>
-          The agent lives in the bottom-right corner of this page.
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>Things to ask</h2>
-        <div class="prompts">
-          <div class="prompt"><b>Boarding</b>"How much is it to board my dog over Christmas?"</div>
-          <div class="prompt"><b>Two pets</b>"I have two dogs that can share a run. Is there a discount?"</div>
-          <div class="prompt"><b>Daycare</b>"What's the cheapest way to do daycare three days a week?"</div>
-          <div class="prompt"><b>Grooming</b>"How much for a nail trim? And a full groom?"</div>
-          <div class="prompt"><b>Training</b>"Tell me about the boarding school program."</div>
-          <div class="prompt"><b>Cats</b>"Do you board cats, and what does it cost?"</div>
-        </div>
-      </section>
-
-      <section class="card fine">
-        <h2>Good to know</h2>
-        <ul>
-          <li>This is a demo build. Prices come from the farm's published rate sheet and may not reflect current rates.</li>
-          <li>Demo conversations may be recorded and reviewed to improve the agent.</li>
-          <li>Please don't share payment details or other sensitive information during the demo.</li>
-        </ul>
-      </section>
-
     </div>
-  </main>
+  </div>
 
-  <footer>
-    <div class="wrap">Demo prepared by Bariki International LLC · mujtaba@barikillc.com</div>
+  <div class="footer-widgets">
+    <div class="wrap">
+      <div>
+        <h4>Hickory Springs Farm Kennel</h4>
+        <p>1095 Pike Springs Rd<br>Phoenixville, PA 19460</p>
+        <p><a href="tel:+16109339584">610-933-9584</a></p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <p>Boarding · Daycare · Grooming · Training</p>
+        <p><a href="https://hickoryspringsfarm.com/">Visit the official website</a></p>
+      </div>
+      <div>
+        <h4>About This Demo</h4>
+        <p>Built by Bariki International LLC</p>
+        <p><a href="mailto:mujtaba@barikillc.com">mujtaba@barikillc.com</a></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Demo page · Not affiliated with the official Hickory Springs Farm Kennel website
   </footer>
 
   <script>
